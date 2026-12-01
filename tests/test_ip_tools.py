@@ -13,6 +13,8 @@ from tasks.ip_tools import is_valid_ipv4, network_info, same_subnet
     pytest.param("01.2.3.4", False, id="leading_zero"),
     pytest.param("1..2.3", False, id="empty_part"),
     pytest.param("a.b.c.d", False, id="letters"),
+    pytest.param("1.2.3.²", False, id="not ascii"),
+    pytest.param("  1.2.3.4  ", False, id="trailing spaces"),
     pytest.param("", False, id="empty"),
 ])
 def test_is_valid_ipv4(ip, expected):
@@ -26,6 +28,10 @@ def test_is_valid_ipv4(ip, expected):
                  id="slash28"),
     pytest.param("172.16.5.37/24", {"network": "172.16.5.0", "broadcast": "172.16.5.255", "hosts": 254},
                  id="slash24"),
+    pytest.param("10.0.0.1/32", {"network": "10.0.0.1", "broadcast": "10.0.0.1", "hosts": 0},
+                 id="slash32"),
+    pytest.param("10.0.0.1/31", {"network": "10.0.0.0", "broadcast": "10.0.0.1", "hosts": 2},
+                 id="slash31")
 ])
 def test_network_info(cidr, expected):
     assert network_info(cidr) == expected

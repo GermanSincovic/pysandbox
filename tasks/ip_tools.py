@@ -2,7 +2,9 @@ import ipaddress
 
 
 def is_valid_ipv4(ip):
-    ip_chunks = ip.strip().split(".")
+    ip_chunks = ip.split(".")
+    if len(ip) != len(ip.strip()):
+        return False
     if len(ip_chunks) != 4:
         return False
     for c in ip_chunks:

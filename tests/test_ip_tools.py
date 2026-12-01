@@ -28,7 +28,7 @@ def test_is_valid_ipv4(ip, expected):
                  id="slash28"),
     pytest.param("172.16.5.37/24", {"network": "172.16.5.0", "broadcast": "172.16.5.255", "hosts": 254},
                  id="slash24"),
-    pytest.param("10.0.0.1/32", {"network": "10.0.0.1", "broadcast": "10.0.0.1", "hosts": 0},
+    pytest.param("10.0.0.1/32", {"network": "10.0.0.1", "broadcast": "10.0.0.1", "hosts": 1},
                  id="slash32"),
     pytest.param("10.0.0.1/31", {"network": "10.0.0.0", "broadcast": "10.0.0.1", "hosts": 2},
                  id="slash31")

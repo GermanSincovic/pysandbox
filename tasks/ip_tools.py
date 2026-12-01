@@ -3,7 +3,7 @@ import ipaddress
 
 def is_valid_ipv4(ip):
     ip_chunks = ip.split(".")
-    if len(ip) != len(ip.strip()):
+    if ip != ip.strip():
         return False
     if len(ip_chunks) != 4:
         return False
@@ -20,10 +20,16 @@ def is_valid_ipv4(ip):
 
 def network_info(cidr):
     res = ipaddress.IPv4Network(cidr, strict=False)
+    if res.prefixlen == 31:
+        hosts = 2
+    elif res.prefixlen == 32:
+        hosts = 1
+    else:
+        hosts = res.num_addresses - 2
     return {
         "network": res.network_address.compressed,
         "broadcast": res.broadcast_address.compressed,
-        "hosts": len([x for x in res.hosts()])
+        "hosts": hosts
     }
 
 

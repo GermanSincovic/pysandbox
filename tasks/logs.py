@@ -1,33 +1,18 @@
 class WordCounter:
-    """The live coding task from the interview.
-
-    wc = WordCounter()
-    wc.add_word("apple")
-    wc.add_word("apple")
-    wc.get_count("apple")    -> 2
-    wc.get_count("cucumber") -> 0
-    """
-
     def __init__(self):
-        raise NotImplementedError
+        self.__data = []
 
     def add_word(self, word):
-        raise NotImplementedError
+        self.__data.append(word)
 
     def get_count(self, word):
-        raise NotImplementedError
+        # return len([w for w in self.__data if w == word])
+        return self.__data.count(word)
 
 
 def top_ips(lines, n):
-    """Return the n most frequent IPs from access log lines.
-
-    The IP is the first field of each line. Skip empty lines.
-    Return a list of (ip, count) tuples, the most frequent first.
-
-    top_ips(["10.0.0.1 GET /", "10.0.0.2 GET /", "10.0.0.1 GET /a"], 1)
-        -> [("10.0.0.1", 2)]
-    """
-    raise NotImplementedError
+    ips = [line.split(" ")[0].strip() for line in lines if line != ""]
+    return [(x, ips.count(x)) for x in ips][:n]
 
 
 def chunks(items, size):
@@ -37,4 +22,5 @@ def chunks(items, size):
     list(chunks([1, 2, 3, 4], 2))    -> [[1, 2], [3, 4]]   (no empty tail!)
     list(chunks([], 3))              -> []
     """
-    raise NotImplementedError
+    while items:
+        yield [items.pop(0) for _ in range(size) if items]

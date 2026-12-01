@@ -1,38 +1,26 @@
 class PortScanner:
-    """Store scan results for one host.
-
-    scanner = PortScanner("10.0.0.1")
-    scanner.add_result(22, "open")
-    scanner.add_result(80, "closed")
-    scanner.get_status(22)   -> "open"
-    scanner.get_status(8080) -> "unknown"
-    scanner.open_ports()     -> [22]         (sorted)
-    scanner.count("open")    -> 1
-    """
 
     def __init__(self, ip):
-        raise NotImplementedError
+        self.__ip = ip
+        self.__data = {}
 
     def add_result(self, port, status):
-        raise NotImplementedError
+        self.__data[int(port)] = str(status)
 
     def get_status(self, port):
-        raise NotImplementedError
+        return self.__data.get(port, "unknown")
 
     def open_ports(self):
-        raise NotImplementedError
+        return sorted([p for p, s in self.__data.items() if s == "open"])
 
     def count(self, status):
-        raise NotImplementedError
+        return len([p for p, s in self.__data.items() if s == str(status)])
 
 
 def summarize(results):
-    """Count open ports per IP.
-
-    results is a list of tuples (ip, port, status).
-    Hosts without open ports must be in the result with 0.
-
-    summarize([("10.0.0.1", 22, "open"), ("10.0.0.2", 80, "closed")])
-        -> {"10.0.0.1": 1, "10.0.0.2": 0}
-    """
-    raise NotImplementedError
+    res = {}
+    for r in results:
+        res[r[0]] = res.get(r[0], 0)
+        if r[2] == "open":
+            res[r[0]] += 1
+    return res

@@ -43,3 +43,23 @@ def test_summarize():
 
 def test_summarize_empty():
     assert summarize([]) == {}
+
+
+# ---------- edge cases found in review ----------
+
+def test_port_given_as_string_is_the_same_port():
+    """Ports are normalized to int everywhere: add_result, get_status, open_ports."""
+    s = PortScanner("10.0.0.1")
+    s.add_result("22", "open")
+    assert s.get_status(22) == "open"
+    assert s.get_status("22") == "open"
+    assert s.open_ports() == [22]
+
+
+def test_result_is_overwritten_for_the_same_port():
+    s = PortScanner("10.0.0.1")
+    s.add_result(22, "closed")
+    s.add_result(22, "open")
+    assert s.get_status(22) == "open"
+    assert s.count("open") == 1
+    assert s.count("closed") == 0

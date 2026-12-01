@@ -8,7 +8,7 @@ def is_valid_ipv4(ip):
     for c in ip_chunks:
         if len(c) > 1 and c[0] == "0":
             return False
-        if not c.isdigit():
+        if not c.isdigit() or not c.isascii():
             return False
         if int(c) not in range(256):
             return False
@@ -21,12 +21,11 @@ def network_info(cidr):
     return {
         "network": res.network_address.compressed,
         "broadcast": res.broadcast_address.compressed,
-        "hosts": res.num_addresses - 2
+        "hosts": len([x for x in res.hosts()])
     }
 
 
 def same_subnet(ip1, ip2, prefix):
-    return ipaddress.IPv4Network.compare_networks(
-        ipaddress.IPv4Network(f"{ip1}/{prefix}", strict=False),
-        ipaddress.IPv4Network(f"{ip2}/{prefix}", strict=False)
-    ) == 0
+    this = ipaddress.IPv4Network(f"{ip1}/{prefix}", strict=False)
+    that = ipaddress.IPv4Network(f"{ip2}/{prefix}", strict=False)
+    return this == that

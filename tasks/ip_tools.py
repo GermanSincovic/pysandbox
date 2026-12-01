@@ -26,11 +26,6 @@ def network_info(cidr):
 
 
 def same_subnet(ip1, ip2, prefix):
-    """Return True if both IPs are in the same subnet with this prefix length.
-
-    same_subnet("10.0.1.20", "10.0.1.200", 24) -> True
-    same_subnet("192.168.1.50", "192.168.1.70", 26) -> False
-    """
     return ipaddress.IPv4Network.compare_networks(
         ipaddress.IPv4Network(f"{ip1}/{prefix}", strict=False),
         ipaddress.IPv4Network(f"{ip2}/{prefix}", strict=False)

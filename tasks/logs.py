@@ -16,11 +16,5 @@ def top_ips(lines, n):
 
 
 def chunks(items, size):
-    """Generator: yield the list in parts of `size` elements. Use yield.
-
-    list(chunks([1, 2, 3, 4, 5], 2)) -> [[1, 2], [3, 4], [5]]
-    list(chunks([1, 2, 3, 4], 2))    -> [[1, 2], [3, 4]]   (no empty tail!)
-    list(chunks([], 3))              -> []
-    """
     while items:
         yield [items.pop(0) for _ in range(size) if items]
